@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { X } from "lucide-react";
 
 /**
  * Miniatura cliccabile: al click l'immagine si apre ingrandita in un overlay.
  * Si chiude cliccando fuori, sulla X o premendo Esc.
+ * L'overlay è in un portal su document.body, così non eredita l'opacità
+ * (né lo stacking context) della Card degli eventi passati.
  */
 export function EventImage({ src, alt }: { src: string; alt: string }) {
   const [open, setOpen] = useState(false);
@@ -40,13 +43,14 @@ export function EventImage({ src, alt }: { src: string; alt: string }) {
         />
       </button>
 
-      {open && (
+      {open &&
+        createPortal(
         <div
           role="dialog"
           aria-modal="true"
           aria-label={alt}
           onClick={() => setOpen(false)}
-          className="fixed inset-0 z-50 flex cursor-zoom-out items-center justify-center bg-black/80 p-4"
+          className="fixed inset-0 z-[100] flex cursor-zoom-out items-center justify-center bg-black/80 p-4"
         >
           <button
             type="button"
@@ -64,7 +68,8 @@ export function EventImage({ src, alt }: { src: string; alt: string }) {
             onClick={(e) => e.stopPropagation()}
             className="h-auto max-h-[90vh] w-auto max-w-full cursor-default rounded-lg object-contain"
           />
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
