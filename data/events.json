@@ -64,7 +64,7 @@
     "description": "A beginner-friendly introduction to Explainable AI (XAI), covering interpretable-by-design models, post-hoc explanations, and mechanistic interpretability for generative models and LLMs. The talk will focus on cooperative game theory, introducing Shapley values, SHAP, and other game-theoretic approaches to model explanation. No prior knowledge of XAI is required.",
     "type": "talk",
     "speaker": "Marco Piazza",
-    "image": "/events/novembre2026.jpg",
+    "image": "/events/novembre2026.jpeg",
     "status": null,
     "link": null
   }
