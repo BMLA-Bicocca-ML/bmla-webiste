@@ -51,7 +51,21 @@
     "location": "PAVILION Fuorimano",
     "description": "November BMLA-meetup: an informal aperitivo to connect with fellow members and spark new collaborations.",
     "type": "aperitivo",
+    "image": "/events/novembre2026.jpg",
     "status": "past",
+    "link": null
+  },
+  {
+    "id": "XAI-talk",
+    "title": "A Gentle Introduction to Explainable AI",
+    "date": "2026-12-17",
+    "time": "18:30",
+    "location": "U6-42",
+    "description": "A beginner-friendly introduction to Explainable AI (XAI), covering interpretable-by-design models, post-hoc explanations, and mechanistic interpretability for generative models and LLMs. The talk will focus on cooperative game theory, introducing Shapley values, SHAP, and other game-theoretic approaches to model explanation. No prior knowledge of XAI is required.",
+    "type": "talk",
+    "speaker": "Marco Piazza",
+    "image": "/events/novembre2026.jpg",
+    "status": null,
     "link": null
   }
 ]

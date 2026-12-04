@@ -41,9 +41,20 @@ export type EventItem = {
   location: string;
   description: string;
   type: string;
-  status: "upcoming" | "past";
-  link: string | null;
+  /** Opzionale: se assente/null viene dedotto dalla data (>= oggi = upcoming). */
+  status?: "upcoming" | "past" | null;
+  link?: string | null;
+  /** Opzionale: chi tiene il talk. */
+  speaker?: string | null;
+  /** Opzionale: path di un'immagine in /public, es. "/events/xai-talk.jpg". */
+  image?: string | null;
 };
+
+function resolveStatus(e: EventItem): "upcoming" | "past" {
+  if (e.status === "upcoming" || e.status === "past") return e.status;
+  const today = new Date().toISOString().slice(0, 10);
+  return e.date >= today ? "upcoming" : "past";
+}
 
 export function getProjects(): Project[] {
   return (projectsData as Project[]).slice().sort((a, b) => (a.date < b.date ? 1 : -1));
@@ -52,10 +63,10 @@ export function getProjects(): Project[] {
 export function getEvents(): { upcoming: EventItem[]; past: EventItem[] } {
   const all = eventsData as EventItem[];
   const upcoming = all
-    .filter((e) => e.status === "upcoming")
+    .filter((e) => resolveStatus(e) === "upcoming")
     .sort((a, b) => (a.date > b.date ? 1 : -1));
   const past = all
-    .filter((e) => e.status === "past")
+    .filter((e) => resolveStatus(e) === "past")
     .sort((a, b) => (a.date < b.date ? 1 : -1));
   return { upcoming, past };
 }

@@ -39,7 +39,7 @@ export default function EventsPage() {
           </h3>
           <div className="mt-5 flex flex-col gap-4">
             {past.map((event) => (
-              <EventCard key={event.id} event={event} />
+              <EventCard key={event.id} event={event} isPast />
             ))}
           </div>
         </div>
