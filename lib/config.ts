@@ -21,7 +21,7 @@ export const SITE = {
 
 export const STATS = [
   { label: "Active Members", value: "30+" },
-  { label: "Active projects", value: "5" },
-  { label: "Events Organized", value: "4" },
+  { label: "Active projects", value: "3" },
+  { label: "Events Organized", value: "6" },
   { label: "Founded", value: "2026" },
 ];
