@@ -25,11 +25,8 @@ const TEAM_ROLES = [
   { match: "active", color: "#8FA3B0" },
 ];
 
-/** Colore della cornice degli Advisor (mosaico separato). */
-const ADVISOR_COLOR = "#F59E0B";
-
-/** Colori di riserva per ruoli non elencati sopra. */
-const FALLBACK_COLORS = ["#10B981", "#EC4899", "#3B82F6", "#F97316", "#84CC16"];
+/** Colore della cornice usato per TUTTI i membri (quello degli Active Members). */
+const MEMBER_COLOR = "#8FA3B0";
 
 const GAP = 6; // spazio tra gli esagoni (px)
 const BORDER = 3.5; // spessore della cornice colorata (px)
@@ -191,16 +188,11 @@ function MembersGrid({
     return () => ro.disconnect();
   }, []);
 
-  // Colore di ogni ruolo
+  // Tutti i ruoli usano lo stesso colore di cornice
   const roleColor = useMemo(() => {
     const map: Record<string, string> = {};
-    let fb = 0;
     groups.forEach((g) => {
-      const n = normalizeRole(g.role);
-      const known = TEAM_ROLES.find((r) => n.includes(r.match));
-      map[g.role] = isAdvisor(g.role)
-        ? ADVISOR_COLOR
-        : known?.color ?? FALLBACK_COLORS[fb++ % FALLBACK_COLORS.length];
+      map[g.role] = MEMBER_COLOR;
     });
     return map;
   }, [groups]);
